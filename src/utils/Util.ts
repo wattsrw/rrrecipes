@@ -128,14 +128,14 @@ function highlightIngredientsInPart(
         }
     });
 
-    // Split text into tokens (words, whitespace, punctuation)
-    const tokens = text.split(/(\s+|[,.!?;:])/);
+    // Split text into words and separators so punctuation doesn't block matches.
+    const tokens = text.split(/([^\p{L}\p{N}]+)/u);
     const result: React.ReactNode[] = [];
     let matchId = startMatchId;
 
     for (const token of tokens) {
         // Keep whitespace and punctuation as is
-        if (!token.trim()) {
+        if (!/[\p{L}\p{N}]/u.test(token)) {
             result.push(token);
             continue;
         }
