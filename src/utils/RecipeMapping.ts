@@ -8,6 +8,9 @@ export const RECIPE_MAPPING = {
     "raisin-bread",
     "rye"
   ],
+  "breakfast": [
+    "pancakes"
+  ],
   "cookies": [
     "banana-oatmeal-chocolate-chip",
     "chocolate-chip",

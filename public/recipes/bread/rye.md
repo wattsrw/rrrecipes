@@ -4,7 +4,7 @@
 - Unsalted butter
     - 3 tablespoons
 - Light brown sugar
-    - 4 tablesppons
+    - 4 tablespoons
 - Molasses
     - 2 tablespoons
 - Cocoa powder unsweetened

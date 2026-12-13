@@ -11,6 +11,7 @@ function Home() {
     // Category name to icon mapping
     const categoryIconMap: Record<string, string> = {
         'bread': '🍞',
+        'breakfast': '🥞',
         'cookies': '🍪',
         'grill': '🔥',
         'ice-cream': '🍨',
