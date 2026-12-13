@@ -18,6 +18,9 @@
 
 ## Things to Try
 - Try whole 1/3 pound ball at once
+    - 2
 - Try splitting 1/3 pound ball into two smaller balls
+    - 2
 - Try leaving smasher on longer, 10 sec? 30 sec? 1 min?
     - Use parchment paper if patty sticks to smasher
+    - 6

@@ -36,7 +36,10 @@
 - Optional **1-2 hours** before starting for butter to soften
 
 ## Things to Try
+- Try up to 3 teaspoons of cinnamon
+    - 2
+- Try Golden Raisins
+    - 4
 - Middle was a little not cooked
     - Try dark loaf or baking longer
-- Try Golden Raisins
-- Try up to 3 teaspoons of cinnamon
+    - 5

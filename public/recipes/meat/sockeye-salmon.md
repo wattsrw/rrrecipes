@@ -11,3 +11,4 @@
 
 ## Things to Try
 - Try different cook times. 16 mins was too much. Have not tried 12 mins yet.
+    - 5
