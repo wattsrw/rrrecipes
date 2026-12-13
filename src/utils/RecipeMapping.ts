@@ -32,6 +32,7 @@ export const RECIPE_MAPPING = {
     "chicken-thighs",
     "salmon-(baked)",
     "salmon-(skillet)",
+    "smash-burgers",
     "sockeye-salmon",
     "steak",
     "turkey-roast"
