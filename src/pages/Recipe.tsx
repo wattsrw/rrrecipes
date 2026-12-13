@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import Layout from '../components/Layout';
+import useWakeLock from '../hooks/useWakeLock';
 import { formatTitleFromSlug, highlightIngredientsInText, renderBoldText } from '../utils/Util';
 import IngredientList, { type IngredientSection } from '../components/IngredientList';
 import { parseRecipeMarkdown, type DirectionItem, type ThingToTry } from '../utils/MarkdownParser';
@@ -18,6 +19,8 @@ function Recipe() {
     const [selectedIngredient, setSelectedIngredient] = useState<string | null>(null);
     const [selectedStep, setSelectedStep] = useState<number | null>(null);
     const [selectedThingToTry, setSelectedThingToTry] = useState<number | null>(null);
+
+    useWakeLock();
 
     // Extract all ingredient names for highlighting
     const ingredientNames = useMemo(() => {
