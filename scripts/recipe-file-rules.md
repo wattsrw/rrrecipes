@@ -164,17 +164,20 @@ Sections must appear in this exact order:
 - Add chocolate chips instead of raisins // Unordered list item
     - 3 // Optional step number
 - Substitute butter with coconut oil
+- Smash longer
+    - 10 seconds
+    - 30 seconds
 ```
 
 ### Rules
 
 - Things to try are unordered lists (start with `-`)
 - Each line becomes a separate suggestion
-- Step numbers are optional and indented with 4 spaces
-- Step number lines must start with `-` (indicating a sub-item)
+- Suggestions can have any number of optional sub-items, indented with 4 spaces and starting with `-`
+- A single numeric sub-item can be used as an associated direction step number
 - Comments (after `//`) are optional and ignored by the parser
 - Bold text using `**text**` is supported and will render in the UI
-- Step numbers indicate which direction step the suggestion applies to
+- Associated step numbers indicate which direction step the suggestion applies to
 
 ### Example
 
@@ -185,6 +188,9 @@ Sections must appear in this exact order:
 - Add **espresso powder** for deeper flavor
     - 2
 - Try **almond extract** instead of vanilla
+- Smash longer
+    - 10 seconds
+    - 30 seconds
 ```
 
 ## Markdown Features
@@ -255,6 +261,6 @@ Before committing a new recipe, ensure:
 - [ ] All directions are numbered with `1.`
 - [ ] Optional notes under directions start with `-` and are indented
 - [ ] Optional `## Wait Times` section (if applicable) contains unordered list items
-- [ ] Optional `## Things to Try` section (if applicable) contains unordered list items with optional step numbers
+- [ ] Optional `## Things to Try` section (if applicable) contains unordered list items with optional sub-items
 - [ ] No syntax errors in markdown structure
 - [ ] `npm run generate-routes` successfully regenerates routes

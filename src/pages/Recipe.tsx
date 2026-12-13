@@ -179,6 +179,13 @@ function Recipe() {
                                             } : { cursor: 'pointer' }}
                                         >
                                             {renderBoldText(item.suggestion)}
+                                            {item.subItems && (
+                                                <List marker="disc" sx={{ paddingLeft: '1.5rem', paddingY: 0 }}>
+                                                    {item.subItems.map((subItem, subIndex) => (
+                                                        <ListItem key={subIndex}>{renderBoldText(subItem)}</ListItem>
+                                                    ))}
+                                                </List>
+                                            )}
                                         </ListItem>
                                     ))}
                                 </List>
@@ -255,6 +262,13 @@ function Recipe() {
                                         } : { cursor: 'pointer' }}
                                     >
                                         {renderBoldText(item.suggestion)}
+                                        {item.subItems && (
+                                            <List marker="disc" sx={{ paddingLeft: '1.5rem', paddingY: 0 }}>
+                                                {item.subItems.map((subItem, subIndex) => (
+                                                    <ListItem key={subIndex}>{renderBoldText(subItem)}</ListItem>
+                                                ))}
+                                            </List>
+                                        )}
                                     </ListItem>
                                 ))}
                             </List>

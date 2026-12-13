@@ -224,6 +224,7 @@ function validateSectionListTypes(lines, sectionIndices, relPath) {
     // Validate Things to Try section (should be unordered lists with `-`)
     // Note: This section can be empty (just the header with no items)
     if (thingsToTryStart >= 0) {
+        let hasSuggestion = false;
         for (let i = thingsToTryStart; i < lines.length; i++) {
             const line = lines[i];
             const trimmed = line.trim();
@@ -235,17 +236,23 @@ function validateSectionListTypes(lines, sectionIndices, relPath) {
                 break;
             }
 
-            if (!line.startsWith('    ') && trimmed) {
+            if (!trimmed) continue;
+
+            if (line.startsWith('    ')) {
+                if (!trimmed.startsWith('-')) {
+                    logError(`Invalid sub-item in Things to Try section at ${relPath} (line ${i + 1}): "${trimmed}". Sub-items must be unordered lists (start with "-").`);
+                    return false;
+                }
+                if (!hasSuggestion) {
+                    logError(`Sub-item without a parent suggestion in Things to Try section at ${relPath} (line ${i + 1}): "${trimmed}".`);
+                    return false;
+                }
+            } else {
                 if (!trimmed.startsWith('-')) {
                     logError(`Invalid list item in Things to Try section at ${relPath} (line ${i + 1}): "${trimmed}". Things to try must be unordered lists (start with "-").`);
                     return false;
                 }
-            }
-
-            // Check indented lines (step numbers) start with `-`
-            if (line.startsWith('    ') && trimmed && !trimmed.startsWith('-')) {
-                logError(`Invalid step number in Things to Try section at ${relPath} (line ${i + 1}): "${trimmed}". Step numbers must start with "-".`);
-                return false;
+                hasSuggestion = true;
             }
         }
     }

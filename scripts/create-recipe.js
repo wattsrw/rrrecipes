@@ -38,7 +38,9 @@ const recipeTemplate = `## Ingredients
 ## Things to Try // Optional section
 - Variation 1 // Unordered list item
     - 2 // Optional associated step number
-- Variation 2
+- Variation 2 // Unordered list item
+    - Sub-item 1 // Optional sub-item
+    - Sub-item 2 // Optional sub-item
 `;
 
 async function promptUser() {

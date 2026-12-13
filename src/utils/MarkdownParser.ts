@@ -13,6 +13,7 @@ export interface DirectionItem {
 export interface ThingToTry {
     suggestion: string;
     stepNumber?: string;
+    subItems?: string[];
 }
 
 export interface ParsedRecipe {
@@ -205,19 +206,24 @@ function parseThingsToTry(content: string): ThingToTry[] {
         if (trimmed.startsWith('-') && !line.startsWith('    ')) {
             const suggestion = trimmed.substring(1).trim();
             const item: ThingToTry = { suggestion };
+            const subItems: string[] = [];
+            i++;
 
-            // Check if next line has a step number (indented)
-            if (i + 1 < lines.length) {
-                const nextLine = lines[i + 1];
-                if (nextLine.startsWith('    ') && nextLine.trim().startsWith('-')) {
-                    const stepNumber = nextLine.trim().substring(1).trim();
-                    item.stepNumber = stepNumber;
-                    i++; // Skip next line as we've processed it
-                }
+            while (i < lines.length && lines[i].startsWith('    ') && lines[i].trim().startsWith('-')) {
+                subItems.push(lines[i].trim().substring(1).trim());
+                i++;
+            }
+
+            const stepNumberMatch = subItems.length === 1
+                ? subItems[0].match(/^(\d+)(?:\s*\/\/.*)?$/)
+                : null;
+            if (stepNumberMatch) {
+                item.stepNumber = stepNumberMatch[1];
+            } else if (subItems.length > 0) {
+                item.subItems = subItems;
             }
 
             items.push(item);
-            i++;
         } else {
             i++;
         }
